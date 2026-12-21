@@ -391,7 +391,10 @@ ul{ margin: 0; padding: 0; list-style: none; }
   }
 
   .hero-inner > *{ max-width: 100%; }
-
+  .hero h1,
+    .lead {
+      width: 100%;
+    }
   .pill{ white-space: normal; text-align: left; }
 }
 
