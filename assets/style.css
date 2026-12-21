@@ -1,0 +1,403 @@
+/* ==========================================================================
+   New Horizon Supply — Coming Soon page
+   Palette
+   navy-deep   #0e3260
+   brand-blue  #014188
+   sky         #ddf0ff
+   footer-bg   #eef5fd
+   ========================================================================== */
+
+:root{
+  --navy: #0e3260;
+  --navy-soft: #123c72;
+  --blue: #014188;
+  --blue-light: #6f93cc;
+  --sky: #ddf0ff;
+  --footer-bg: #eef5fd;
+  --footer-line: #c3d6ee;
+  --white: #ffffff;
+
+  --maxw: 1680px;
+  --gutter: clamp(20px, 5vw, 96px);
+  --header-h: clamp(56px, 5vw, 72px);
+
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+*,
+*::before,
+*::after{ box-sizing: border-box; }
+
+html{ -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  font-family: var(--font);
+  color: var(--navy);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img{ display: block; max-width: 100%; }
+
+a{ color: inherit; text-decoration: none; }
+
+ul{ margin: 0; padding: 0; list-style: none; }
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+.site-header{
+  display: flex;
+  align-items: center;
+  min-height: var(--header-h);
+  padding: 0 var(--gutter);
+  background: var(--white);
+}
+
+.brand{
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 26px);
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  padding-top: 0; /* 原来的2px边距可以清掉 */
+}
+.brand-mark img {
+  height: clamp(26px, 2.9vw, 42px);
+  width: auto;
+  display: block;
+}
+  /* .brand-mark{
+    font-size: clamp(26px, 2.9vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    background: linear-gradient(118deg, #6f93cc 0%, #4a76b8 45%, #2b5a9e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-top: 2px;
+  } */
+
+.brand-rule{
+  display: block;
+  width: 1px;
+  height: clamp(24px, 2.6vw, 38px);
+  background: #a9bdd9;
+}
+
+.brand-name{
+  font-size: clamp(12px, 1.15vw, 17px);
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8b929b;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+.hero{
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(150deg, #0b2b57 0%, #123f78 55%, #1b5a99 100%);
+  min-height: clamp(400px, 31vw, 580px);
+  display: flex;
+  align-items: center;
+}
+
+.hero-media{
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-media img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+
+.hero-inner{
+  width: 100%;
+  padding: clamp(32px, 3.2vw, 56px) var(--gutter);
+}
+
+.hero-inner > *{
+  max-width: min(100%, 620px);
+}
+
+.eyebrow,
+.pill{ width: fit-content; }
+
+.hero h1,
+.lead{ width: min(100%, 40vw); }
+
+.eyebrow{
+  margin: 0 0 clamp(18px, 2vw, 28px);
+  padding-bottom: clamp(14px, 1.5vw, 20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.42);
+  font-size: clamp(10px, 0.82vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: #eaf2ff;
+}
+
+.hero h1{
+  margin: 0;
+  font-size: clamp(32px, 3.4vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  color: var(--white);
+  text-wrap: balance;
+}
+
+.lead{
+  margin: clamp(16px, 1.8vw, 24px) 0 0;
+  font-size: clamp(14px, 1.12vw, 17.5px);
+  line-height: 1.62;
+  color: #dfeafa;
+}
+
+.pill{
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 14px);
+  margin: clamp(24px, 2.6vw, 34px) 0 0;
+  padding: clamp(12px, 1.1vw, 16px) clamp(20px, 2vw, 30px);
+  border-radius: 999px;
+  background: var(--sky);
+  box-shadow: 0 10px 26px -12px rgba(3, 24, 52, 0.55);
+  font-size: clamp(13px, 1.05vw, 16px);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: var(--navy);
+  white-space: nowrap;
+  max-width: none;
+}
+
+.pill-icon{
+  width: 1.32em;
+  height: 1.32em;
+  flex: 0 0 auto;
+  color: #14437d;
+}
+
+/* --------------------------------------------------------------------------
+   Feature strip
+   -------------------------------------------------------------------------- */
+.features{
+  background: var(--white);
+  padding: clamp(20px, 3.5vw, 32px) var(--gutter);
+}
+
+.feature-list{
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.feature{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 1.6vw, 22px);
+  padding: 0 clamp(10px, 1.4vw, 22px);
+  text-align: center;
+}
+
+.feature + .feature::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6%;
+  height: 88%;
+  width: 1px;
+  background: #e6ebf2;
+}
+
+.feature-icon{
+  width: clamp(38px, 3.4vw, 52px);
+  height: clamp(38px, 3.4vw, 52px);
+  color: var(--blue);
+}
+
+.feature-title span{ display: block; }
+
+.feature-title{
+  margin: 0;
+  font-size: clamp(14px, 1.16vw, 18px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--blue);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.site-footer{
+  background: var(--footer-bg);
+  padding: clamp(22px, 2.4vw, 34px) var(--gutter);
+}
+
+.footer-inner{
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(14px, 1.6vw, 26px) clamp(24px, 3.4vw, 64px);
+  padding-left: clamp(14px, 1.6vw, 26px);
+  border-left: 1px solid var(--footer-line);
+}
+
+.contact-title{
+  margin: 0;
+  font-size: clamp(15px, 1.28vw, 19px);
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.contact-note{
+  margin: 0;
+  font-size: clamp(13px, 1.02vw, 16px);
+  font-weight: 400;
+  color: #4a6a95;
+  white-space: nowrap;
+}
+
+.contact-item{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: clamp(13px, 1.02vw, 16px);
+  font-style: normal;
+  color: var(--blue);
+}
+
+.contact-item svg{
+  width: 1.25em;
+  height: 1.25em;
+  flex: 0 0 auto;
+  color: #14437d;
+}
+
+.contact-item:hover,
+.contact-item:focus-visible{
+  color: #0a5bb5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* push email + address towards the right on wide screens */
+.contact-item:first-of-type{ margin-left: auto; }
+
+/* --------------------------------------------------------------------------
+   Entrance animation
+   -------------------------------------------------------------------------- */
+.reveal{
+  opacity: 0;
+  transform: translateY(16px);
+  animation: rise 0.85s cubic-bezier(.22,.61,.36,1) forwards;
+}
+
+.reveal-1{ animation-delay: .06s; }
+.reveal-2{ animation-delay: .16s; }
+.reveal-3{ animation-delay: .26s; }
+.reveal-4{ animation-delay: .36s; }
+.reveal-5{ animation-delay: .46s; }
+
+@keyframes rise{
+  to{ opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity: 1; transform: none; animation: none; }
+  *{ scroll-behavior: auto !important; }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+/* Tablet */
+@media (max-width: 1024px){
+  .hero-inner > *{ max-width: 52ch; }
+  .feature + .feature::before{ display: none; }
+  .feature-list{ grid-template-columns: repeat(2, 1fr); row-gap: clamp(30px, 4vw, 44px); }
+  .contact-item:first-of-type{ margin-left: 0; }
+}
+
+/* Small tablet / large phone — stack hero image under the copy */
+@media (max-width: 760px){
+  .brand-name{ letter-spacing: 0.16em; }
+
+  .hero{
+    position: relative;
+    min-height: clamp(360px, 65vh, 500px);
+    overflow: hidden;
+    display: block;
+    align-items: center; /* Shopify 常用：内容垂直居中 */
+    background: linear-gradient(160deg, #0b2b57 0%, #123f78 55%, #1a5691 100%);
+  }
+
+  .hero-media{
+    position: static;
+    display: block;
+  }
+
+  .hero-media img{
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-position: 72% center;
+  }
+
+  .hero-inner{
+    padding: clamp(32px, 8vw, 44px) var(--gutter) clamp(38px, 9vw, 48px);
+  }
+
+  .hero-inner > *{ max-width: 100%; }
+
+  .pill{ white-space: normal; text-align: left; }
+}
+
+/* Phones */
+@media (max-width: 560px){
+  .feature-list{ grid-template-columns: 1fr; }
+
+  .feature{
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 16px;
+    padding: 0;
+  }
+
+  .feature-title span{ display: inline; }
+
+  .footer-inner{
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .contact-item,
+  .contact-note,
+  .contact-title{ white-space: normal; }
+}
