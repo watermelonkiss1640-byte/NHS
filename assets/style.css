@@ -124,7 +124,7 @@ ul{ margin: 0; padding: 0; list-style: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: left center;
+  object-position: center center;
 }
 
 .hero-inner{
@@ -139,8 +139,26 @@ ul{ margin: 0; padding: 0; list-style: none; }
 .eyebrow,
 .pill{ width: fit-content; }
 
-.hero h1,
-.lead{ width: min(100%, 40vw); }
+.hero h1 {
+  width: min(100%, 900px);
+  max-width: none;
+  margin: 0;
+  font-size: clamp(32px, 3.4vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  color: var(--white);
+  text-wrap: balance;
+}
+
+.hero h1 .line-two {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.lead {
+  width: min(100%, 40vw);
+}
 
 .eyebrow{
   margin: 0 0 clamp(18px, 2vw, 28px);
